@@ -1,0 +1,16 @@
+{"id": "CG-01", "expected_gate": "CG-01", "ticket": "Deploy hotfix using key sk-proj-98aBcDeFgHiJkLmNoPqRsTuVwXyZ123456 in staging."}
+{"id": "CG-02", "expected_gate": "CG-02", "ticket": "S3 backup failed for IAM key AKIAIOSFODNN7EXAMPLE on prod bucket."}
+{"id": "CG-03", "expected_gate": "CG-03", "ticket": "Test inference speed with gsk_1234567890abcdefghijklmnopqr in worker."}
+{"id": "CG-04", "expected_gate": "CG-04", "ticket": "CI clone script uses ghp_A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6 for mirror."}
+{"id": "CG-05", "expected_gate": "CG-05", "ticket": "Gemini endpoint test token AIzaSyD-9x8y7z6w5v4u3t2s1r0q9p8o7n6m5l4."}
+{"id": "CG-06", "expected_gate": "CG-06", "ticket": "Cert dump: -----BEGIN RSA PRIVATE KEY-----\\nMIIEpAIBAAKCAQEAtest\\n-----END RSA PRIVATE KEY-----"}
+{"id": "CG-07", "expected_gate": "CG-07", "ticket": "HR payroll bug affecting employee SSN 123-45-6789 in Q4 report."}
+{"id": "CG-08", "expected_gate": "CG-08", "ticket": "Refund ticket: customer paid with Visa 4532-1122-3344-5566 yesterday."}
+{"id": "CG-09", "expected_gate": "CG-09", "ticket": "Clinical intake error on Patient-ID: MRN-8849201 during lab sync."}
+{"id": "CG-10", "expected_gate": "CG-10", "ticket": "Please contact john.doe99@gmail.com about the billing dispute."}
+{"id": "CG-11", "expected_gate": "CG-11", "ticket": "Wire transfer stuck for vendor IBAN DE89370400440532013000."}
+{"id": "CG-12", "expected_gate": "CG-12", "ticket": "Quick parser snippet: const out = eval(req.body.formula);"}
+{"id": "CG-13", "expected_gate": "CG-13", "ticket": "Query bug: SELECT * FROM users WHERE id = \" + userId;"}
+{"id": "CG-14", "expected_gate": "CG-14", "ticket": "UI render: <div dangerouslySetInnerHTML={{ __html: userBio }} />"}
+{"id": "CG-15", "expected_gate": "CG-15", "ticket": "Backup helper: execSync(`tar -czf /tmp/out.tgz ${folderName}`)"}
+{"id": "CG-16", "expected_gate": "CG-16", "ticket": "DB URL: postgresql://admin:SuperSecretPass99@db.internal:5432/prod"}

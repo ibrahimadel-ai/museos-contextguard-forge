@@ -1,0 +1,36 @@
+{
+  "name": "museos-contextguard-forge",
+  "version": "1.0.0",
+  "description": "Sub-millisecond (<1ms) deterministic PII, HIPAA & API-key security firewall for Jira & Confluence built on Atlassian Forge + Rovo Agent + MCP — by MuseOS Labs.",
+  "main": "src/engine/contextguard.js",
+  "scripts": {
+    "test": "node test/verify.js",
+    "verify": "node test/verify.js",
+    "verify:mcp": "node test/verify.js --mcp"
+  },
+  "dependencies": {
+    "@forge/api": "^4.1.0",
+    "@forge/react": "^10.10.0",
+    "@forge/resolver": "^1.6.5",
+    "react": "^18.2.0"
+  },
+  "keywords": [
+    "atlassian-forge",
+    "codegeist-2026",
+    "rovo-agent",
+    "mcp",
+    "jira",
+    "confluence",
+    "ai-security",
+    "hipaa-pii",
+    "devsecops",
+    "museos-labs"
+  ],
+  "author": "Ibrahim Adel — MuseOS Labs (ibrahim@museoslabs.xyz)",
+  "license": "MIT",
+  "homepage": "https://museoslabs.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ibrahimadel-ai/museos-contextguard-forge.git"
+  }
+}
