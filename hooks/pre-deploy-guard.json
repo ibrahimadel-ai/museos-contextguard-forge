@@ -1,0 +1,8 @@
+{
+  "name": "museos-contextguard-pre-deploy",
+  "version": "1.0.0",
+  "trigger": "pre-deploy",
+  "command": "node test/verify.js",
+  "failOnBlocked": true,
+  "zeroExternalEgress": true
+}
