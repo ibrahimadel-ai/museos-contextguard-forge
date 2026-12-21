@@ -1,0 +1,8 @@
+# MuseOS ContextGuard (Atlassian Forge + Rovo + MCP)
+> Sub-millisecond (<1ms) deterministic PII, HIPAA, API-key, and code-security firewall running 100% natively on Atlassian Forge with 0B external storage.
+
+- Organization: MuseOS Labs (https://museoslabs.xyz)
+- Contact: ibrahim@museoslabs.xyz
+- Repository: https://github.com/ibrahimadel-ai/museos-contextguard-forge
+- Quick Verify (0 API keys): node test/verify.js
+- MCP Tools: contextguard_scan, contextguard_redact
