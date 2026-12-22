@@ -3,7 +3,7 @@
 [![MuseOS ContextGuard CI](https://github.com/ibrahimadel-ai/museos-contextguard-forge/actions/workflows/contextguard.yml/badge.svg)](https://github.com/ibrahimadel-ai/museos-contextguard-forge/actions/workflows/contextguard.yml)
 [![Runs on Atlassian](https://img.shields.io/badge/Runs%20on%20Atlassian-0B%20External%20Egress-10b981)](#covered-risk--compliance-gates-16-gates--1ms-ram)
 [![Atlassian](https://img.shields.io/badge/Atlassian-Forge%20%2B%20Rovo%20%2B%20MCP-0052cc)](#native-rovo-agent--atlassian-mcp-gateways)
-[![Runtime](https://img.shields.io/badge/Node.js-20%2B%20Stdlib%20Only-111827)](#5-second-verification)
+[![Runtime](https://img.shields.io/badge/Node.js-22%2B%20Stdlib%20Only-111827)](#5-second-verification)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a)](LICENSE)
 
 **Seatbelts for Jira, Confluence & Rovo Agents.** Catch and erase leaked API keys, patient HIPAA records, and unsafe code inside Jira in **under 0.1 milliseconds** — **100% Runs on Atlassian** (`0B` external disk, `0` external fetch permissions, `$0` external LLM cost).
@@ -20,9 +20,7 @@ Built by **[MuseOS Labs](https://museoslabs.xyz)** (`ibrahim@museoslabs.xyz`) fo
 
 ## Live Demo & 1-Click Forge Install
 
-- **Live Atlassian Cloud Site:** `https://museoslabs.atlassian.net` (Forge UI Kit 2 Issue Panel + Native Rovo Agent)
-- **Public Forge Installation Link:** _Activating via `forge deploy && forge install` (Codegeist 2026 submission link)_
-- **Video Walkthrough (<5 min):** _Publishing live Jira + Rovo + MCP demo for Codegeist 2026_
+- **Live Atlassian Cloud Site:** `https://museoslabs.atlassian.net` (Production `nodejs22.x` — Forge UI Kit 2 Issue Panel + Native Rovo Agent + Atlassian MCP)
 
 > [!TIP]
 > **5-Second Verification (Zero API Keys & Zero `npm install` Required):**
@@ -30,6 +28,24 @@ Built by **[MuseOS Labs](https://museoslabs.xyz)** (`ibrahim@museoslabs.xyz`) fo
 > node test/verify.js
 > ```
 > Runs all **16 adversarial Jira/Confluence test cases** (`eval_corpus.jsonl`) + **live MCP JSON-RPC 2.0 self-test** + **post-redaction self-audit** using pure Node.js standard library (`16/16 PASS`, `~0.08ms` scan, `0B` external egress).
+
+### Live Production Verification Screenshots (`museoslabs.atlassian.net` — Dec 22, 2026)
+
+- **Official 1-Click Public Forge Install (`Sharing with anyone` — Jira & Ecosystem):** [Install MuseOS ContextGuard on Your Atlassian Site](https://developer.atlassian.com/console/install/c5bbf4e0-18bd-4ade-93d3-e5f777c9e059?signature=AYABeOEmR%2FIwgal0dnpVH3wS3NYAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBA6hTAYU5coIP0SeZtBdmtgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDE9by7QFoYYCUwFL2AIBEIA78AmzTKrT6SIrPOFASwI3YGIl2HRF7tHUb%2BpoVWLOJXDAhw%2FjSpaiBn%2F5TttzNbo%2BknyKm1EH6D%2BJYnAAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgF%2FzNh4l902j9EvVU%2FHSt%2BtAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMjgB3HJ5iwC4g9IO6AgEQgDv9YC7VnQpjzj9z9EojMxVWbIRGG0rcw1w4rLbikICsmYIxz56CkLuQkNQeETFC1eHMEcVPK3me8wP9ZwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAZwyCrO%2FnTRVesS9GOKne20AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzY7qn%2FlzDIwuC%2FGH8CARCAO66LhDYNcbbBLkTr6XrRjI47t4zfrhYC9J6pNswoG4a7iOi7rGTawU9T%2BkoXZacst2j2xBguymil%2FLjVAgAAAAAMAAAQAAAAAAAAAAAAAAAAALbaW%2Fvkq16%2F%2FFj88piz1Rj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKtiHv496cXZIsnnqiaqIe3SJPjufeaqeygRridJp0bMP%2Bfpr2%2FTVnZKICvNG8RUZkwZrj86BICT2pIaIuscvgTbKA%3D&product=jira&product=ecosystem)
+- **Live Benchmarks Verified on Production (`KAN-1`):**
+  - **1-Click `Auto-Redact & Patch Description`:** Sanitized 5 critical risks (`CG-02`, `CG-07`, `CG-09`, `CG-12`, `CG-16`) in **`0.6667 ms`** (`Post-Audit: PASS`)
+  - **Post-Patch Jira Re-Scan:** **`SAFE TO SHIP (PASS)`** in **`0.0259 ms`**
+  - **Native Rovo Agent (`MuseOS ContextGuard Agent`):** **`1.1606 ms`**, **`16/16` gates checked**, **`0B` External Egress** (`100% Forge-local`)
+
+| 1. BEFORE — Live Jira `BLOCKED (5 RISKS)` | 2. AFTER — `SAFE TO SHIP` & Rovo Agent List |
+| :---: | :---: |
+| ![BEFORE Live Jira Blocked 5 Risks](docs/01_jira_before_blocked_5_risks_HD.png) | ![AFTER Safe To Ship & Agents List](docs/02_jira_after_safe_to_ship_rovo_list_HD.png) |
+
+| 3. Live Native Rovo Agent (`1.1606 ms` · `0B Egress`) | 4. Official Public Forge 1-Click Install (`Get app`) |
+| :---: | :---: |
+| ![Live Rovo Agent Audit](docs/03_rovo_agent_live_1_1606ms_0B_egress_HD.png) | ![Public Forge Install Page](docs/04_public_forge_install_get_app_HD.png) |
+
+> **Architectural Transparency (`forge eligibility`):** `manifest.yml` declares **zero `permissions.external.fetch` endpoints** (`0B` outbound egress in the security engine). The sole module preventing the automated `Runs on Atlassian` badge is our `webtrigger` module, intentionally included to serve the **Atlassian MCP `JSON-RPC 2.0`** endpoint (`contextguard-mcp-endpoint`).
 
 ## 1-Line Programmatic Import
 
