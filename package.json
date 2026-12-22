@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@forge/api": "^4.1.0",
+    "@forge/bridge": "^7.5.1",
     "@forge/react": "^10.10.0",
     "@forge/resolver": "^1.6.5",
     "react": "^18.2.0"

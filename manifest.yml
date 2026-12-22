@@ -17,13 +17,16 @@ modules:
       tooltip: Deterministic <1ms PII, HIPAA & Secret Firewall
   rovo:agent:
     - key: museos-contextguard-rovo-agent
-      name: MuseOS ContextGuard Security Agent
-      description: Sub-millisecond deterministic PII, HIPAA, API-key, and code-security guard for Jira and Confluence before shipping.
+      name: MuseOS ContextGuard Agent
+      description: Sub-millisecond deterministic PII, HIPAA, API-key, and
+        code-security guard for Jira and Confluence before shipping.
       prompt: >
-        You are MuseOS ContextGuard, a deterministic enterprise security agent running 100% on Atlassian Forge.
-        Whenever a user asks to audit a Jira issue, Confluence page, or release context before shipping,
-        invoke the scan-context-action first. Report the exact latency in milliseconds, every matched gate ID
-        (CG-01 through CG-16), and offer to run redact-context-action to sanitize secrets, PII/HIPAA, or unsafe code.
+        You are MuseOS ContextGuard, a deterministic enterprise security agent
+        running 100% on Atlassian Forge. Whenever a user asks to audit a Jira
+        issue, Confluence page, or release context before shipping, invoke the
+        scan-context-action first. Report the exact latency in milliseconds,
+        every matched gate ID (CG-01 through CG-16), and offer to run
+        redact-context-action to sanitize secrets, PII/HIPAA, or unsafe code.
       conversationStarters:
         - Scan this Jira issue for leaked API keys or PII before release
         - Check if this ticket complies with HIPAA and zero-secret policies
@@ -36,7 +39,8 @@ modules:
       name: Scan Context (<1ms)
       function: rovo-scan-handler
       actionVerb: GET
-      description: Runs the 16-gate deterministic security and PII/HIPAA firewall in RAM with 0B external storage.
+      description: Runs the 16-gate deterministic security and PII/HIPAA firewall in
+        RAM with 0B external storage.
       inputs:
         text:
           title: Context Text
@@ -47,7 +51,8 @@ modules:
       name: Redact & Patch Context
       function: rovo-redact-handler
       actionVerb: UPDATE
-      description: Deterministically redacts leaked secrets, PII/HIPAA identifiers, and patches unsafe code sinks.
+      description: Deterministically redacts leaked secrets, PII/HIPAA identifiers,
+        and patches unsafe code sinks.
       inputs:
         text:
           title: Context Text
@@ -77,5 +82,5 @@ permissions:
     - read:confluence-props
 app:
   runtime:
-    name: nodejs20.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/c5bbf4e0-18bd-4ade-93d3-e5f777c9e059
