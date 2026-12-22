@@ -1,12 +1,12 @@
 # MuseOS ContextGuard (`museos-contextguard-forge`)
 
 [![MuseOS ContextGuard CI](https://github.com/ibrahimadel-ai/museos-contextguard-forge/actions/workflows/contextguard.yml/badge.svg)](https://github.com/ibrahimadel-ai/museos-contextguard-forge/actions/workflows/contextguard.yml)
-[![Firewall](https://img.shields.io/badge/Firewall-%3C1ms%200B--External-10b981)](#covered-risk--compliance-gates-16-gates--1ms-ram)
+[![Runs on Atlassian](https://img.shields.io/badge/Runs%20on%20Atlassian-0B%20External%20Egress-10b981)](#covered-risk--compliance-gates-16-gates--1ms-ram)
 [![Atlassian](https://img.shields.io/badge/Atlassian-Forge%20%2B%20Rovo%20%2B%20MCP-0052cc)](#native-rovo-agent--atlassian-mcp-gateways)
 [![Runtime](https://img.shields.io/badge/Node.js-20%2B%20Stdlib%20Only-111827)](#5-second-verification)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a)](LICENSE)
 
-**Seatbelts for Jira, Confluence & Rovo Agents.** Catch and erase leaked API keys, patient HIPAA records, and unsafe code inside Jira in **under 0.1 milliseconds** — without a single byte ever leaving Atlassian.
+**Seatbelts for Jira, Confluence & Rovo Agents.** Catch and erase leaked API keys, patient HIPAA records, and unsafe code inside Jira in **under 0.1 milliseconds** — **100% Runs on Atlassian** (`0B` external disk, `0` external fetch permissions, `$0` external LLM cost).
 
 Built by **[MuseOS Labs](https://museoslabs.xyz)** (`ibrahim@museoslabs.xyz`) for **Atlassian Codegeist 2026** (`Build with context. Ship with confidence.`).
 
@@ -16,14 +16,20 @@ Built by **[MuseOS Labs](https://museoslabs.xyz)** (`ibrahim@museoslabs.xyz`) fo
 > **The 3-Second Story (Why ContextGuard Exists)**
 > One Friday afternoon, an engineer pastes a production AWS key (`AKIA...`) and a patient chart ID (`MRN-...`) into a Jira ticket while debugging. Within 10 seconds, 50 people can see it — and if an external AI plugin sends that ticket to a third-party LLM API, the company faces a **double privacy breach** (including long-term **"Harvest Now, Decrypt Later"** exposure on external servers).
 >
-> **MuseOS ContextGuard** stops this inside Atlassian Forge RAM (`<1ms`, **`0B` external disk**, **`$0` external LLM cost**): it flags all **16 risk classes** live inside the Jira Issue Panel and sanitizes them in **1 click** — plus exposes a native **Rovo Agent** and **Atlassian MCP** server.
+> **MuseOS ContextGuard** stops this inside Atlassian Forge RAM (`<1ms`, **`0B` external egress**, **zero `permissions.external.fetch.backend`** in `manifest.yml`): it flags all **16 risk classes** live inside the Jira Issue Panel, sanitizes them in **1 click** with deterministic post-audit verification (`postAuditStatus === 'PASS'`), and exposes a native **Rovo Agent** + **Atlassian MCP** server.
+
+## Live Demo & 1-Click Forge Install
+
+- **Live Atlassian Cloud Site:** `https://museoslabs.atlassian.net` (Forge UI Kit 2 Issue Panel + Native Rovo Agent)
+- **Public Forge Installation Link:** _Activating via `forge deploy && forge install` (Codegeist 2026 submission link)_
+- **Video Walkthrough (<5 min):** _Publishing live Jira + Rovo + MCP demo for Codegeist 2026_
 
 > [!TIP]
 > **5-Second Verification (Zero API Keys & Zero `npm install` Required):**
 > ```bash
 > node test/verify.js
 > ```
-> Runs all **16 adversarial Jira/Confluence test cases** (`eval_corpus.jsonl`) + **live MCP JSON-RPC 2.0 self-test** using pure Node.js standard library (`16/16 PASS`, `~0.08ms` scan, `0B` external egress).
+> Runs all **16 adversarial Jira/Confluence test cases** (`eval_corpus.jsonl`) + **live MCP JSON-RPC 2.0 self-test** + **post-redaction self-audit** using pure Node.js standard library (`16/16 PASS`, `~0.08ms` scan, `0B` external egress).
 
 ## 1-Line Programmatic Import
 
@@ -34,7 +40,7 @@ const report = scanContext('Prod leak: AKIAIOSFODNN7EXAMPLE | MRN-994821');
 console.log(report.status, report.latencyMs); // BLOCKED <0.1ms
 
 const fixed = redactAndPatch('Prod leak: AKIAIOSFODNN7EXAMPLE | MRN-994821');
-console.log(fixed.postAuditStatus); // PASS
+console.log(fixed.postAuditStatus); // PASS (0 remaining risks)
 ```
 
 ## Native Rovo Agent & Atlassian MCP Gateways
@@ -47,7 +53,7 @@ console.log(fixed.postAuditStatus); // PASS
 | **Agent Manifest** | `public/llms.txt` | Machine-readable discovery catalog for autonomous AI agents |
 
 <details>
-<summary><strong>Open Full Engineering Catalog (All 16 Security & HIPAA Gates + MCP Self-Test + 22-File Spec Architecture)</strong></summary>
+<summary><strong>Open Full Engineering Catalog (All 16 Security & HIPAA Gates + Runs on Atlassian Proof + Cumulative Self-Audit + 22-File Architecture)</strong></summary>
 
 ### Covered Risk & Compliance Gates (16 Gates · `<1ms` RAM)
 
@@ -69,6 +75,12 @@ console.log(fixed.postAuditStatus); // PASS
 | `CG-14` | HIGH | React `dangerouslySetInnerHTML` XSS Sink | `data-sanitized="PATCHED:CG-14_NO_RAW_HTML"` |
 | `CG-15` | CRITICAL | OS Command Injection (`child_process.exec`) | `execFileSync(/* PATCHED:CG-15_SAFE_ARGV */)` |
 | `CG-16` | CRITICAL | Hardcoded Database Connection Password URI | `[REDACTED:CG-16_DB_URI_SECRET]` |
+
+### `Runs on Atlassian` Zero-Egress Proof & Cumulative Self-Audit
+
+- **Zero External Egress (`manifest.yml`):** Declares **zero** `permissions.external.fetch.backend` entries — every byte stays inside Atlassian Forge RAM, defeating **"Harvest Now, Decrypt Later"** exposure.
+- **Deterministic Post-Audit Gate:** Every 1-click `Auto-Redact & Patch` runs an automatic second-pass verification (`postAuditStatus === 'PASS' && remainingFindings === 0`) before writing back to Jira.
+- **Cumulative Regression Harness:** `eval_corpus.jsonl` (16 adversarial payloads) + `lessons.md` + GitHub Actions CI (`contextguard.yml`) enforce zero regressions on every commit.
 
 ### Quick MCP `tools/list` Self-Check (Zero Server Needed)
 
@@ -98,9 +110,9 @@ forge register && forge deploy && forge install
 
 ## Roadmap (`V1 -> V2 -> V3`)
 
-- **V1.0 (Current Release — Codegeist 2026):** 16-gate `<1ms` RAM deterministic firewall (`0B` external disk), Forge UI Kit 2 Jira Issue Panel with 1-click Auto-Redact, native Rovo Agent, Atlassian MCP JSON-RPC 2.0 server, and green GitHub Actions CI.
-- **V2.0 (Atlassian Marketplace Release):** Automatic Confluence page-publish interceptors, custom organization regex policy packs, and immutable compliance audit exports for HIPAA/SOC 2 teams.
-- **V3.0 (Enterprise Suite):** Cross-workspace policy orchestration across Jira, Confluence, Bitbucket, and Jira Service Management powered by [museoslabs.xyz](https://museoslabs.xyz).
+- **V1.0 (Current Release — Codegeist 2026):** 16-gate `<1ms` RAM deterministic firewall (`0B` external egress, `Runs on Atlassian`), Forge UI Kit 2 Jira Issue Panel with 1-click Auto-Redact + post-audit verification, native Rovo Agent, Atlassian MCP JSON-RPC 2.0 server, and green GitHub Actions CI.
+- **V2.0 (Atlassian Marketplace & Teamwork Graph Release):** **Atlassian Teamwork Graph — Dependency & Impact Analysis** (mapping leaked secrets and compliance blast radius across linked Jira issues, Confluence pages, and Bitbucket PRs), automatic Confluence page-publish interceptors, custom organization regex policy packs, and immutable HIPAA/SOC 2 compliance audit exports.
+- **V3.0 (Enterprise Context Governance Suite):** Cross-workspace **Atlassian Teamwork Graph** policy orchestration across Jira, Confluence, Bitbucket, and Jira Service Management powered by [museoslabs.xyz](https://museoslabs.xyz).
 
 ## License & Support
 
