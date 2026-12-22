@@ -1,0 +1,22 @@
+name: MuseOS ContextGuard CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run 5-second Zero-API-Key 16-gate & MCP verification
+        run: node test/verify.js
+      - name: Validate manifest.yml & package.json structure
+        run: node -e "const fs=require('fs'); JSON.parse(fs.readFileSync('package.json','utf8')); const m=fs.readFileSync('manifest.yml','utf8'); if(!m.includes('rovo:agent')||!m.includes('jira:issuePanel')) process.exit(1); console.log('MANIFEST & PACKAGE OK');"
